@@ -1,0 +1,16 @@
+[Unit]
+Description=Servicio para gestionar el contenedor de FastAPI
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+# Limpia antes de arrancar por si quedó algo colgado
+ExecStartPre=-/usr/bin/docker rm -f contenedor-api
+# Arranca el contenedor mapeando el puerto 8001
+ExecStart=/usr/bin/docker run --name contenedor-api -p 8001:8000 api-echo
+# Detiene el contenedor al apagar el servicio
+ExecStop=/usr/bin/docker stop contenedor-api
+
+[Install]
+WantedBy=multi-user.target
