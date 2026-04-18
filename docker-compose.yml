@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Servicio 1: La Base de Datos
+  db:
+    image: postgres:15
+    container_name: db-echo
+    environment:
+      POSTGRES_USER: user_carlos
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: echo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Servicio 2: Tu API (Echo)
+  api:
+    build: .
+    container_name: api-echo-compose
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+    environment:
+      # URL de conexión para que la API encuentre a Postgres
+      DATABASE_URL: postgresql://user_carlos:password123@db:5432/echo_db
+
+volumes:
+  postgres_data:
